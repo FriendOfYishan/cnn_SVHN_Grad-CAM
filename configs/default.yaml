@@ -1,0 +1,53 @@
+project:
+  seed: 42
+
+paths:
+  raw_dir: data/raw
+  extracted_dir: data/extracted
+  processed_dir: data/processed
+  outputs_dir: outputs
+  model_path: outputs/models/best_cnn.pth
+  sequence_model_path: outputs/models/best_sequence_cnn.pth
+  history_path: outputs/logs/training_history.csv
+
+data:
+  image_size: 32
+  padding_ratio: 0.08
+  val_ratio: 0.1
+  use_extra: false
+  mean: [0.4377, 0.4438, 0.4728]
+  std: [0.1980, 0.2010, 0.1970]
+
+model:
+  channels: [32, 64, 128]
+  hidden_dim: 256
+  dropout: 0.5
+
+sequence_model:
+  image_size: 64
+  max_digits: 6
+  channels: [32, 64, 128, 256]
+  hidden_dim: 512
+  dropout: 0.4
+  use_bbox_crop: false
+  crop_padding_ratio: 0.15
+  length_loss_weight: 1.0
+  digit_loss_weight: 1.0
+
+training:
+  batch_size: 128
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: adam
+  early_stopping_patience: 5
+  num_workers: 0
+  pin_memory: true
+
+evaluation:
+  batch_size: 256
+  num_workers: 0
+
+gradcam:
+  num_examples: 12
+  alpha: 0.45
